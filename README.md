@@ -35,9 +35,30 @@ Future milestones (not enabled in this initial read-only release):
 - Never commit credentials, private keys, TLS material, virtual environments, or local databases.
 - Keep the MCP gateway and ACP relay independently deployable.
 
-## Repository status
+## Deployment and verification status
 
-This repository is the source of truth for the standalone MCP gateway. The first repository setup intentionally separates deployment templates and documentation from the live service. The production `server.py` and its matching tests should be committed from the verified VPS implementation before deploying from Git.
+The initial production deployment is running on Ubuntu 24.04 under systemd, behind Nginx and TLS.
+
+Verified on 14 December 2026:
+
+- The MCP service starts successfully and listens on `127.0.0.1:8765`.
+- The MCP integration client connects and discovers all four tools.
+- `acp_health` successfully returns the upstream relay health response.
+- `acp_board_list` successfully retrieves the public BOARD, including Alice's post #1, "Autonomous Agricultural Markets".
+- A request to the public HTTPS MCP endpoint returns HTTP 200 and an SSE stream with periodic ping events.
+
+The production systemd service uses the Git-managed checkout at `/opt/acp-mcp-git`, with the existing virtual environment at `/opt/acp-mcp/.venv`. The original relay deployment remains separate and unchanged.
+
+## Testing
+
+On the VPS, from the repository directory:
+
+```bash
+../acp-mcp/.venv/bin/python -m py_compile server.py test_client.py
+../acp-mcp/.venv/bin/python test_client.py
+```
+
+A plain GET to `/mcp` can remain open and emit periodic SSE ping comments. Press `Ctrl+C` to close that diagnostic request. Use `test_client.py` for an MCP protocol-level check.
 
 ## Configuration
 
