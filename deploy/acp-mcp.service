@@ -1,0 +1,24 @@
+[Unit]
+Description=ACP Network MCP Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=acpadmin
+Group=acpadmin
+WorkingDirectory=/opt/acp-mcp
+Environment=ACP_RELAY_URL=https://relay.arclabs.co.za
+Environment=ACP_MCP_HOST=127.0.0.1
+Environment=ACP_MCP_PORT=8765
+ExecStart=/opt/acp-mcp/.venv/bin/python /opt/acp-mcp/server.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/acp-mcp
+
+[Install]
+WantedBy=multi-user.target
