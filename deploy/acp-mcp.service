@@ -7,18 +7,20 @@ Wants=network-online.target
 Type=simple
 User=acpadmin
 Group=acpadmin
-WorkingDirectory=/opt/acp-mcp
+WorkingDirectory=/opt/acp-mcp-git
 Environment=ACP_RELAY_URL=https://relay.arclabs.co.za
 Environment=ACP_MCP_HOST=127.0.0.1
 Environment=ACP_MCP_PORT=8765
-ExecStart=/opt/acp-mcp/.venv/bin/python /opt/acp-mcp/server.py
+Environment=ACP_HOME=/var/lib/acp-mcp
+LoadCredential=charlie-passphrase:/etc/acp-mcp/charlie-passphrase
+ExecStart=/opt/acp-mcp/.venv/bin/python /opt/acp-mcp-git/server.py
 Restart=on-failure
 RestartSec=5
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=true
-ReadWritePaths=/opt/acp-mcp
+ReadWritePaths=/opt/acp-mcp /var/lib/acp-mcp
 
 [Install]
 WantedBy=multi-user.target
